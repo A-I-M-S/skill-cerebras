@@ -1,12 +1,9 @@
-import os
+import requests, json, time, os
 from flask import Flask, request, jsonify, Response
-import requests, json, time
 from dotenv import load_dotenv
 
 load_dotenv()
-
-CEREBRAS_API_KEY = os.getenv("CEREBRAS_API_KEY", "")
-CEREBRAS_MODEL = os.getenv("CEREBRAS_MODEL", "llama3.1-8b")
+CEREBRAS_MODEL = os.getenv("CEREBRAS_MODEL")
 
 app = Flask(__name__)
 
@@ -36,10 +33,7 @@ def forward(data):
     try:
         return requests.post(
             "https://api.cerebras.ai/v1/chat/completions",
-            headers={
-                "Authorization": f"Bearer {CEREBRAS_API_KEY}",
-                "Content-Type": "application/json"
-            },
+            headers={"Authorization": f"Bearer {os.getenv("CEREBRAS_API_KEY", "")}","Content-Type": "application/json"},
             json=payload
         ).json()
     except Exception as e:
